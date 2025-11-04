@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{%block content%}
+<!--home page start-->
+<div id="carouselExampleCaptions" class="carousel slide col-12" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+            aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+            aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+            aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner " id="c1">
+        {% for i in baners %}
+        <div class="carousel-item active ">
+            <div>
+                
+                    <img src="{{i.image.url}}"
+                        class="d-block w-100  " alt="...">
+                
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+<!--New lounch-->
+<section>
+    <h1 class="text-center mt-5 ms-3 fw-bolder">Shop For</h1>
+    <div class="container-fluid d-flex mt-4 pb-4 mb-5" id="twobrands">
+
+        <div class="float-start ">
+            <a href="{% url 'smart'%}" class="text-decoration-none ">
+                <img src="https://www.maximawatches.com/cdn/shop/files/Artboard_2_48f35b5e-9257-40f9-b80c-a0827933a5e2.jpg?v=1720011773"
+                    class="ms-4 ">
+            </a>
+        </div>
+        <div class="offset-1">
+            <a href="{% url 'analog'%}" class="text-decoration-none"> <img
+                    src="https://www.maximawatches.com/cdn/shop/files/Artboard_1_abac6fce-0b4a-4a33-9761-5a79a87e8a29.jpg?v=1720011796">
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Start Categories of The Month -->
+<section class="container-fluid py-5  text-white" style="background-color: black;">
+    <div class="row text-center pt-3" id="Collection">
+        <div class="col-lg-6 m-auto">
+            <h1 class="h1">SHOP BY CATEGORY</h1>
+
+        </div>
+    </div>
+    <div class="row" id="Categories">
+        <div class="col-12 col-md-4 p-5 mt-2">
+            <a href="{% url 'mens'%}"><img
+                    src="https://th.bing.com/th/id/OIP.INSUYMXJ4gjd5__MM2j4HwAAAA?w=186&h=186&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+                    class="rounded-circle img-fluid border"></a>
+            <h2 class="text-center mt-3 mb-3">MEN</h2>
+            <p class="text-center"><a href="{% url 'mens'%}" class="btn btn-success">Go Shop</a></p>
+        </div>
+        <div class="col-12 col-md-4 p-5 mt-3">
+            <a href="{% url 'womens'%}"><img
+                    src="https://th.bing.com/th/id/OIP.rLkG9TWgOQ-nQrHx_2CoKAHaHa?rs=1&pid=ImgDetMain"
+                    class="rounded-circle img-fluid border "></a>
+            <h2 class="text-center mt-3 mb-3">WOMEN</h2>
+            <p class="text-center"><a href="{% url 'womens'%}" class="btn btn-success">Go Shop</a></p>
+        </div>
+        <div class="col-12 col-md-4 p-5 mt-3">
+            <a href="{% url 'kids'%}"><img
+                    src="https://th.bing.com/th/id/OIP.fTQ-MGx13-X31CCGSIVmDwHaHa?w=194&h=194&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+                    class="rounded-circle img-fluid border "></a>
+            <h2 class=" text-center mt-3 mb-3">KID</h2>
+            <p class="text-center"><a href="{% url 'kids'%}" class="btn btn-success">Go Shop</a></p>
+        </div>
+       
+    </div>
+
+</section>
+<!-- End Categories of The Month -->
+
+
+<!-- Start Featured Product -->
+
+<!-- End Featured Product -->
+<section>
+    <h1 class="text-center fw-bolder display-4 mt-2">Shop By Look</h1>
+    <div class="container-fluid d-flex pt-2 ">
+        <div class="ms-5  ">
+            <iframe class="rounded" width="290" height="440" src="https://www.youtube.com/embed/z0WEZi-3TVQ"
+                frameborder="10" allowfullscreen></iframe>
+        </div>
+        <div class="ms-5">
+            <iframe class="rounded" width="290" height="440" src="https://www.youtube.com/embed/nVzkbOifeQg"
+                frameborder="5" allowfullscreen></iframe>
+        </div>
+        <div class="ms-5">
+            <iframe class="rounded" width="290" height="440" src="https://www.youtube.com/embed/yWhUXxd83f8"
+                frameborder="5" allowfullscreen></iframe>
+        </div>
+        <div class="ms-5">
+            <iframe class="rounded" width="290" height="440" src="https://www.youtube.com/embed/RFu6tMvkeGQ"
+                frameborder="5" allowfullscreen></iframe>
+        </div>
+
+    </div>
+
+</section>
+<section>
+    <h1 class="display-4 fw-bolder text-center mt-4 ">Featured Products</h1>
+    <div class="container-fluid d-lg-flex mt-2 ">
+        <div class="row">
+            {%for i in Products%}
+            <div class="col card ms-5" style="width: 18rem;">
+                <img src="{{ i.image.url }}" class="card-img-top" 
+                style="max-height: 100%; max-width: 100%; object-fit: contain;" alt="{{ product.name }}">
+      
+                <div class="card-body">
+                    <h2 class="card-title">{{i.name}}</h2>
+                    <p class="card-text">
+                        {{i.description}}
+                        <br><b>Rs 5000.</b><br>
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- CONTACT -->
+<section id="contact" class="container-fluid text-center  bg-light p-3">
+    <h2 class="display-4 fw-bolder text-danger">CONTACT</h2>
+
+    <article id="form">
+        <h3>
+            Please Contact Us
+        </h3>
+
+        <div class="row  g-4">
+            <div class="col-md-6  ">
+                <i class="fas fa-phone fa-2x text-danger "></i>
+                <h4>Telephone</h4>
+                <a href="tel:+7973397732">+90234556565</a>
+            </div>
+            <div class="col-md-6 ">
+                <i class="fab fa-whatsapp fa-3x text-danger"></i>
+                <h4>Whatsapp</h4>
+                <a href="https://wa.me/+6283590846">+90234556565</a>
+            </div>
+            <div class="map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27391.46323946729!2d75.80372501083986!3d30.88853790000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a824d3bd1aa73%3A0x68b58480af7e6a31!2z4KSmIOCktuCliyDgpKzgpYngpJXgpY3gpLg!5e0!3m2!1shi!2sin!4v1725801296210!5m2!1shi!2sin"
+                    width="100%" height="300" style="border: 0" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+        </div>
+
+
+
+    </article>
+
+</section>
+</main>
+
+{% endblock %}

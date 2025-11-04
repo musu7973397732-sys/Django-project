@@ -1,0 +1,74 @@
+{% extends "base.html"%}
+{% block content%}
+<div id="carouselExampleCaptions1" class="carousel slide " data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleCaptions1" data-bs-slide-to="0" class="active"
+            aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions1" data-bs-slide-to="1"
+            aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions1" data-bs-slide-to="2"
+            aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner " id="c1">
+        {% for i in baners %}
+        <div class="carousel-item active">
+            <div>
+                <a href="#Digital">
+                    <img src="{{i.image.url}}" class="d-block w-100  " alt="...">
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions1" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions1" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<section id="Analog">
+    <div class="d-flex" style="background-color:black;">
+        <div>
+            <p class="fw-bolder text-center display-6  pt-3 text-white ">Filter By Brands</p>
+        </div>
+        <div class="text-center pb-3 pt-4 ps-3 ">
+            <a href="/smart/" class="btn btn-light ">All Brands</a>
+            {% for i in Brand %}
+            <a href="/smart/?brand={{i.id}}" class="btn btn-light ">{{i.name}}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="row">
+        {% for product in Products %}
+        <div class="col-sm-3 d-flex justify-content-center mb-4">
+            <div class="card border-0 shadow" style="width: 20rem;">
+                <div style="height: 200px; background-color: #f9f9f9;" class="d-flex align-items-center justify-content-center">
+                   
+                    <img src="{{ product.image.url }}" class="card-img-top" 
+                         style="max-height: 100%; max-width: 100%; object-fit: contain;" alt="{{ product.name }}">
+               
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text flex-grow-1">
+                        {{ product.description }}
+                        <br><b>{{ product.price }}</b>
+                    </p>
+                    <a href="{% url 'detailpage' product.id %}" class="btn btn-danger mt-auto">Shop 
+                        <i class="fa-solid fa-cart-plus"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+</section>
+
+
+{% endblock %}

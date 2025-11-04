@@ -1,0 +1,36 @@
+{% extends "base.html"%}
+{% block content%}
+
+<div class="container-fluid" style="background-color: black;">
+    <img src="" class="w-100 " style="height: 25vw;">
+    
+<section id="Analog">
+
+    <div class="container d-lg-flex mt-2 ">
+        <div class="row">
+            {% for product in Products %}
+            <div class="col-sm-3 d-flex justify-content-center mb-4">
+                <div class="card border-0 shadow" style="width: 20rem;">
+                    <div style="height: 200px; background-color: #f9f9f9;" class="d-flex align-items-center justify-content-center">
+                        <img src="{{ product.image.url }}" class="card-img-top" 
+                             style="max-height: 100%; max-width: 100%; object-fit: contain;" alt="{{ product.name }}">
+                    </div>
+                    
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text flex-grow-1">
+                            {{ product.description }}
+                            <br><b>{{ product.price }}</b>
+                        </p>
+                        <a href="{% url 'detailpage' product.id %}" class="btn btn-danger mt-auto">Shop 
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+</section>
+
+
+{% endblock %}

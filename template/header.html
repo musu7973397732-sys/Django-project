@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Boostrap Project</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body id="body">
+    <!-- NAVBAR -->
+
+    <!-- <nav class="navbar navbar-expand-lg bg-danger bg-gradient navbar-dark"> -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top " style="background-color: black;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"></a>
+            <img src="/static/logo.png" id="logo">
+            <h3 class="text-white fw-bolder display-6 ms-1">
+                <super>WRIST</super><sub> WONDERS<i class="fa-solid fa-clock" style="color: white;"></i></sub></h1>
+                </a>
+                <i class="fa-solid fa-clock" style="color: white;"></i>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+               
+
+                <div class="collapse navbar-collapse " id="navbarSupportedContent">
+                     
+                    <ul class="navbar-nav ms-auto me-3 mb-2 mb-lg-0 fw-bolder"> 
+                       
+                        <li class="nav-item active">
+                            <a class="nav-link text-white" aria-current="page" href="{% url 'home' %}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#Collection">Shop</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active text-white" href="{% url 'home' %}" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="true">
+                                Categories
+                            </a>
+                            <div class="dropdown-menu ">
+                                <a class="dropdown-item" href="{% url 'smart' %} ">Smart Watches</a>
+                                <a class="dropdown-item " href="{% url 'analog' %}">Analog Watches</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#contact">contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="{% url 'query' %}">Query</a>
+                        </li>
+                        <li class="nav-item position-relative">
+                            <a class="nav-link text-white" href="{% url 'cart'%}">
+                                <i class="fa-solid fa-cart-shopping" style="color: white;"></i>
+                                {% if totalitem > 0 %}
+                                <span class="badge bg-danger px-2 position-absolute top-0 start-100 translate-middle rounded-pill">
+                                    {{ totalitem }}
+                                </span>
+                                {% endif %}
+                            </a>
+                        </li>
+                        {% if request.session.phone_number %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="profileDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-user" style="color: white;"></i>
+                            </a>
+                            
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                                <li><span class="dropdown-item-text">Hello,{{name}}</span></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="/logout">Logout</a></li>
+                            </ul>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="{% url 'sign-up' %}"><i class="fa-solid fa-user"
+                                    style="color: white;"></i></a>
+                        </li>
+                        {% endif %}
+                    </ul>
+
+                </div>
+        </div>
+    </nav>

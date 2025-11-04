@@ -1,0 +1,38 @@
+{% extends "base.html"%}
+{%block content %}
+
+    <div class="container  mt-5">
+        <div class=" col-sm-8 offset-sm-2 col-lg-6  offset-lg-3 shadow-lg">
+            <form method="post" action="login" class="  my-2 " >
+                {% csrf_token %}
+                <h1 class="text-center fw-bolder text-danger pt-2 pb-3">Login </h1>
+                {% if messages %}
+            {% for message in messages %}
+            <p {% if message.tags %} class="alert alert-{{message.tags}} mb-5  form-control-sm  "  {% endif %}>{{message}}</p>
+            {% endfor %}
+            {% endif %}
+            {% csrf_token %}
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{error}}
+            </div>
+            {% endif %}
+                <div class="col-lg-10 ms-5  ">
+                    <label for="phonenumber" class="form-label">Mobile Number</label>
+                    <input type="text" class="form-control" name="phone_number"  >
+                    <br>
+                   
+                </div>
+                <div class="col-lg-10 ms-5 mt-2 pb-3 ">
+                    <button type="submit" class="btn btn-primary w-40 offset-4">Login</button>
+                    <button class="btn btn-primary w-40 offset-4 "><a href="sign-up" class="text-white text-decoration-none">Signup</a></button>
+                    <a href="home.html">Back To HomePage<i class="fa-solid fa-rotate-left" style="color: #FFD43B;"></i></a>
+                </div>
+               
+            </form>
+        </div>
+    </div>
+
+    
+
+{% endblock %}
